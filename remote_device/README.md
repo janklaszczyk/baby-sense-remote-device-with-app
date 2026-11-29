@@ -79,7 +79,7 @@ credentials in firmware or source files.
 On the XIAO, deploy the firmware and restart it:
 
 ```powershell
-python deploy.py main.py app/config.py app/telemetry.py
+python deploy.py main.py app/telemetry.py
 ```
 
 The installed XIAO MicroPython firmware must include the `ubluepy` module. If
@@ -87,17 +87,10 @@ it is missing, sensor/display operation continues locally and the serial
 console reports that BLE telemetry is unavailable; use firmware that provides
 `ubluepy` to connect to the Pi.
 
-Copy the `server/` folder to the Raspberry Pi. Install BlueZ and Python
-dependencies, configure PostgreSQL and the connection URL, then run the bridge:
-
-```sh
-sudo apt install bluez
-python3 -m venv .venv
-. .venv/bin/activate
-pip install -r server/requirements.txt
-export BABY_SENSE_DATABASE_URL='postgresql://USER:PASSWORD@localhost:5432/DATABASE'
-python server/ble_postgres_bridge.py
-```
+The Raspberry Pi implementation is maintained in [`../raspberrypi/`](../raspberrypi/).
+It includes the BLE bridge, PostgreSQL-backed dashboard, Docker Compose
+deployment and optional Tapo camera proxy. Follow the setup in
+[`../raspberrypi/README.md`](../raspberrypi/README.md).
 
 The bridge logs connection, validation, and database errors and retries BLE
 connection/read failures. BLE telemetry is currently readable by nearby BLE
@@ -106,9 +99,9 @@ deployment data.
 
 ## Deployment
 
-Copy `main.py`, `config.py`, `app/`, `algorithm.py`, and `lib/` to the board.
-The existing root-level scripts are retained as standalone hardware test
-programs during the migration.
+The deployment script copies `main.py`, `app/`, `algorithm.py`, `lib/` and
+`saturation.py` to the board. It intentionally excludes this README and cache
+directories.
 
 For iterative development, deploy only the changed file(s), for example:
 
