@@ -1,5 +1,4 @@
-@'
-# Environment variables and secrets
+# Secrets
 .env
 .env.*
 !.env.example
@@ -7,12 +6,7 @@
 *.key
 secrets/
 
-# Python virtual environments
-.venv/
-venv/
-env/
-
-# Python cache and compiled files
+# Python
 __pycache__/
 *.py[cod]
 *.pyo
@@ -22,31 +16,33 @@ __pycache__/
 .ruff_cache/
 .coverage
 htmlcov/
+.venv/
+venv/
+env/
 
-# IDE and editor
-.vscode/
-.idea/
-*.code-workspace
+# Build
+build/
+dist/
 
-# Operating system
-.DS_Store
-Thumbs.db
-Desktop.ini
+# Local databases and backups
+*.dump
+*.backup
+*.db
+*.sqlite
+*.sqlite3
 
 # Logs and temporary files
 *.log
 *.tmp
 *.bak
 
-# Local databases and data
-*.db
-*.sqlite
-*.sqlite3
+# IDE and OS
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+Desktop.ini
 
-# Build and distribution
-build/
-dist/
-
-# Node.js (future dashboard)
+# Node.js
 node_modules/
-'@ | Set-Content -Encoding utf8 .gitignore

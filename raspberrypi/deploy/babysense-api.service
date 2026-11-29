@@ -1,0 +1,15 @@
+[Unit]
+Description=BabySense Local Dashboard
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/janekiq/project/baby-sense/raspberrypi
+EnvironmentFile=/home/janekiq/project/baby-sense/raspberrypi/.env
+ExecStart=/home/janekiq/project/baby-sense/raspberrypi/.venv/bin/python -m uvicorn babysense.api.app:app --host 0.0.0.0 --port 8000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

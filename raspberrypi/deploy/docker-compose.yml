@@ -1,0 +1,66 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-babysense}
+      POSTGRES_USER: ${POSTGRES_USER:-babysense}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-babysense} -d ${POSTGRES_DB:-babysense}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    env_file:
+      - ../.env
+    environment:
+      BABY_SENSE_DATABASE_URL: postgresql://${POSTGRES_USER:-babysense}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-babysense}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  camera:
+    image: bluenviron/mediamtx:latest
+    configs:
+      - source: mediamtx
+        target: /mediamtx.yml
+    ports:
+      - "8554:8554"
+      - "8888:8888"
+      - "8889:8889"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+configs:
+  mediamtx:
+    content: |
+      logLevel: info
+      rtspAddress: :8554
+      hlsAddress: :8888
+      webrtcAddress: :8889
+      hls: true
+      hlsVariant: lowLatency
+      hlsSegmentCount: 7
+      hlsSegmentDuration: 1s
+      hlsPartDuration: 200ms
+      paths:
+        camera:
+          source: ${TAPO_RTSP_URL:?Set TAPO_RTSP_URL in .env}

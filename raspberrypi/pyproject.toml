@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "babysense"
+version = "0.1.0"
+description = "Local BabySense telemetry and camera dashboard"
+requires-python = ">=3.11"
+dependencies = [
+  "bleak>=0.21,<1",
+  "fastapi>=0.115,<1",
+  "jinja2>=3.1,<4",
+  "psycopg[binary]>=3.1,<4",
+  "python-dotenv>=1.0,<2",
+  "uvicorn[standard]>=0.30,<1",
+]
+
+[project.optional-dependencies]
+test = ["httpx>=0.27,<1", "pytest>=8,<9", "pytest-asyncio>=0.24,<1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+babysense = [
+  "web/templates/*.html",
+  "web/static/*.css",
+  "web/static/*.js",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

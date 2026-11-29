@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BabySense</title>
+    <link rel="stylesheet" href="/static/app.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
+  </head>
+  <body>
+    <main class="layout">
+      <header class="header">
+        <div>
+          <p class="eyebrow">Local monitor</p>
+          <h1>BabySense</h1>
+        </div>
+        <div id="deviceStatus" class="status status-offline">Checking</div>
+      </header>
+
+      <section class="top-grid">
+        <article class="camera-card panel">
+          <h2>Camera</h2>
+          {% if camera_configured %}
+          <video id="camera" data-hls-url="{{ hls_url }}" controls muted autoplay playsinline></video>
+          <p class="fallback">
+            Stream not playing?
+            <a href="{{ webrtc_url }}" target="_blank" rel="noopener noreferrer">Open WebRTC player</a>
+          </p>
+          {% else %}
+          <div class="placeholder">
+            Camera is not configured. Set TAPO_RTSP_URL or the TAPO_RTSP_* variables.
+          </div>
+          {% endif %}
+        </article>
+
+        <article class="metrics panel">
+          <div class="metric">
+            <span>Heart rate</span>
+            <strong id="heartRate">--</strong>
+            <small>bpm</small>
+          </div>
+          <div class="metric">
+            <span>SpO2</span>
+            <strong id="spo2">--</strong>
+            <small>%</small>
+          </div>
+          <div class="metric">
+            <span>Activity</span>
+            <strong id="activity">--</strong>
+            <small id="activityLabel">unknown</small>
+          </div>
+          <div class="metric">
+            <span>Battery</span>
+            <strong id="battery">--</strong>
+            <small id="batteryDetails">-- V</small>
+          </div>
+          <p id="lastReading" class="last-reading">Waiting for telemetry</p>
+        </article>
+      </section>
+
+      <section class="panel history">
+        <div class="history-header">
+          <h2>History</h2>
+          <label>
+            Range
+            <select id="rangeSelect">
+              <option value="900">15 minutes</option>
+              <option value="3600" selected>1 hour</option>
+              <option value="21600">6 hours</option>
+              <option value="86400">24 hours</option>
+            </select>
+          </label>
+        </div>
+        <canvas id="telemetryChart" height="220"></canvas>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+[Unit]
+Description=BabySense BLE PostgreSQL Bridge
+After=bluetooth.target postgresql.service network-online.target
+Requires=bluetooth.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/janekiq/project/baby-sense/raspberrypi
+EnvironmentFile=/home/janekiq/project/baby-sense/raspberrypi/.env
+ExecStart=/home/janekiq/project/baby-sense/raspberrypi/.venv/bin/python -m babysense.ble.bridge
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

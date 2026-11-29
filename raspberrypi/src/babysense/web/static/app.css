@@ -1,0 +1,41 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, sans-serif;
+  background: #09111d;
+  color: #edf4ff;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+.layout { max-width: 1500px; margin: 0 auto; padding: 24px; }
+.header, .history-header { display: flex; align-items: center; justify-content: space-between; }
+.eyebrow { margin: 0 0 4px; color: #8ba0ba; text-transform: uppercase; letter-spacing: .12em; }
+h1, h2 { margin: 0; }
+.header { margin-bottom: 20px; }
+.panel { background: #111e2d; border: 1px solid #1d3045; border-radius: 16px; }
+.top-grid { display: grid; grid-template-columns: minmax(320px, 1.25fr) minmax(360px, 1fr); gap: 16px; }
+.camera-card { padding: 16px; min-height: 420px; }
+.camera-card h2 { margin-bottom: 12px; }
+video { display: block; width: 100%; max-height: 520px; aspect-ratio: 16 / 9; background: #05090f; border-radius: 10px; }
+.placeholder { min-height: 360px; display: grid; place-items: center; text-align: center; color: #91a3ba; }
+.fallback { color: #91a3ba; font-size: 13px; }
+.metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 16px; align-content: start; }
+.metric { min-height: 155px; display: flex; flex-direction: column; justify-content: center; background: #0c1724; border: 1px solid #1a2c40; border-radius: 12px; padding: 20px; }
+.metric span { color: #91a3ba; }
+.metric strong { font-size: clamp(42px, 5vw, 72px); line-height: 1; margin: 10px 0 6px; }
+.metric small { color: #b9c7d8; }
+.last-reading { grid-column: 1 / -1; margin: 4px 8px; color: #91a3ba; }
+.status { border-radius: 999px; padding: 8px 12px; font-weight: 700; }
+.status-online { background: #123a27; color: #79dfa8; }
+.status-offline { background: #49222b; color: #ff9bad; }
+.history { margin-top: 16px; padding: 16px; }
+.history-header { margin-bottom: 10px; }
+select { margin-left: 8px; border: 1px solid #30475f; border-radius: 8px; background: #0c1724; color: white; padding: 8px; }
+@media (max-width: 900px) {
+  .top-grid { grid-template-columns: 1fr; }
+  .camera-card { min-height: auto; }
+}
+@media (max-width: 520px) {
+  .layout { padding: 12px; }
+  .metrics { grid-template-columns: 1fr; }
+}

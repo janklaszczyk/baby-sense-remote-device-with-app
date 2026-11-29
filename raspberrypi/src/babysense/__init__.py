@@ -1,0 +1,1 @@
+"""BabySense local monitoring application."""

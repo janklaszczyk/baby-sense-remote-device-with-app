@@ -1,0 +1,21 @@
+# Local environment
+.env
+.venv/
+venv/
+
+# Local runtime data
+local/
+logs/
+data/
+
+# Python and tests
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Database backups
+*.dump
+*.backup
