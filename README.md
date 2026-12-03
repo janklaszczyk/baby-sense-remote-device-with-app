@@ -33,10 +33,10 @@ The implemented sensing and display hardware consists of:
 | --- | --- | --- | --- | --- |
 | 3V3 | VIN | VCC | + | + |
 | GND | GND | GND | - | - |
-| D0 | - | - | - | 10 kOhm |
-| D1 | - | - | OUT | - |
-| D4 / SDA | SDA | SDA | - | - |
-| D5 / SCL | SCL | SCL | - | - |
+| D0 |  |  |  | 10 kOhm |
+| D1 |  |  | OUT |  |
+| D4 / SDA | SDA | SDA |  |  |
+| D5 / SCL | SCL | SCL |  |  |
 
 Use regulated 3.3 V for the I2C devices. All grounds must be common. Check
 the OLED's I2C address: the firmware uses `0x3C`; some modules use `0x3D`.
